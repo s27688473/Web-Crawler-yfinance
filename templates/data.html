@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公司資料</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .section {
+            margin-bottom: 20px;
+        }
+        .section h2 {
+            color: #555;
+        }
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .info-table th, .info-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .info-table th {
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ user_input }} 的公司資訊</h1>
+
+    <div class="section">
+        <h2>基本公司資訊</h2>
+        <table class="info-table">
+            <tr>
+                <th>欄位</th>
+                <th>值</th>
+            </tr>
+            <tr>
+                <td>公司名稱</td>
+                <td>{{ info.longName }}</td>
+            </tr>
+            <tr>
+                <td>產業</td>
+                <td>{{ info.industry }}</td>
+            </tr>
+            <tr>
+                <td>部門</td>
+                <td>{{ info.sector }}</td>
+            </tr>
+            <tr>
+                <td>網站</td>
+                <td><a href="{{ info.website }}" target="_blank">{{ info.website }}</a></td>
+            </tr>
+            <tr>
+                <td>總部所在地</td>
+                <td>{{ info.address1 }}, {{ info.address2 }}, {{ info.city }}, {{ info.zip }}, {{ info.country }}</td>
+            </tr>
+            <tr>
+                <td>電話</td>
+                <td>{{ info.phone }}</td>
+            </tr>
+            <tr>
+                <td>傳真</td>
+                <td>{{ info.fax }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>財務資料</h2>
+        <table class="info-table">
+            <tr>
+                <th>欄位</th>
+                <th>值</th>
+            </tr>
+            <tr>
+                <td>市場價格</td>
+                <td>{{ info.currentPrice }} {{ info.currency }}</td>
+            </tr>
+            <tr>
+                <td>開盤價</td>
+                <td>{{ info.open }} {{ info.currency }}</td>
+            </tr>
+            <tr>
+                <td>最低價</td>
+                <td>{{ info.dayLow }} {{ info.currency }}</td>
+            </tr>
+            <tr>
+                <td>最高價</td>
+                <td>{{ info.dayHigh }} {{ info.currency }}</td>
+            </tr>
+            <tr>
+                <td>股息率</td>
+                <td>{{ info.dividendRate | default('N/A')}} {{ info.currency }}</td>
+            </tr>
+            <tr>
+                <td>股息收益率</td>
+                <td>{{ info.dividendYield | default('N/A') }}%</td>
+            </tr>
+            <tr>
+                <td>市值</td>
+                <td>{{ info.marketCap }} {{ info.currency }}</td>
+            </tr>
+            <tr>
+                <td>收入</td>
+                <td>{{ info.totalRevenue }} {{ info.currency }}</td>
+            </tr>
+            <tr>
+                <td>淨收入</td>
+                <td>{{ info.netIncomeToCommon }} {{ info.currency }}</td>
+            </tr>
+            <tr>
+                <td>每股盈餘 (EPS)</td>
+                <td>{{ info.trailingEps }} {{ info.currency }}</td>
+            </tr>
+            <tr>
+                <td>本益比 (PE Ratio)</td>
+                <td>{{ info.trailingPE }}</td>
+            </tr>
+            <tr>
+                <td>貝塔值 (Beta)</td>
+                <td>{{ info.beta }}</td>
+            </tr>
+            <tr>
+                <td>52 週最高價</td>
+                <td>{{ info.fiftyTwoWeekHigh }} {{ info.currency }}</td>
+            </tr>
+            <tr>
+                <td>52 週最低價</td>
+                <td>{{ info.fiftyTwoWeekLow }} {{ info.currency }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>公司高層</h2>
+        <table class="info-table">
+            <tr>
+                <th>姓名</th>
+                <th>職位</th>
+                <th>年齡</th>
+            </tr>
+            {% for officer in info.companyOfficers %}
+            <tr>
+                <td>{{ officer.name }}</td>
+                <td>{{ officer.title }}</td>
+                <td>{{ officer.age }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>附加資訊</h2>
+        <table class="info-table">
+            <tr>
+                <th>欄位</th>
+                <th>值</th>
+            </tr>
+            <tr>
+                <td>推薦平均值</td>
+                <td>{{ info.recommendationMean }}</td>
+            </tr>
+            <tr>
+                <td>分析師意見數</td>
+                <td>{{ info.numberOfAnalystOpinions }}</td>
+            </tr>
+            <tr>
+                <td>目標最高價</td>
+                <td>{{ info.targetHighPrice }} {{ info.currency }}</td>
+            </tr>
+            <tr>
+                <td>目標最低價</td>
+                <td>{{ info.targetLowPrice }} {{ info.currency }}</td>
+            </tr>
+            <tr>
+                <td>目標平均價</td>
+                <td>{{ info.targetMeanPrice }} {{ info.currency }}</td>
+            </tr>
+        </table>
+    </div>
+    <a href="http://127.0.0.1:3000/">回到首頁</a>
+</body>
+</html>

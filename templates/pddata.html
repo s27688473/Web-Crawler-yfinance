@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Data - {{ company_name }}</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            max-width: 1200px;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .chart-container img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            margin-top: 20px;
+        }
+        a {
+            text-decoration: none;
+            color: #007bff;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 20px;
+            display: inline-block;
+            transition: color 0.3s ease;
+        }
+        a:hover {
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> {{ user_input }}</h1>
+        
+        <!-- Data Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>日期</th>
+                    <th>開</th>
+                    <th>高</th>
+                    <th>低</th>
+                    <th>收</th>
+                    <th>成交量</th>
+                    <th>股利</th>
+                    <th>股票分割</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for index, row in pd_data.iterrows() %}
+                <tr>
+                    <td>{{ row.name.strftime('%Y-%m-%d') }}</td>
+                    <td>{{ '%.1f' % row['Open'] }}</td>
+                    <td>{{ '%.1f' % row['High'] }}</td>
+                    <td>{{ '%.1f' % row['Low'] }}</td>
+                    <td>{{ '%.1f' % row['Close'] }}</td>
+                    <td>{{ '%.1f' % row['Volume'] }}</td>
+                    <td>{{ '%.1f' % row['Dividends'] }}</td>
+                    <td>{{ '%.1f' % row['Stock Splits'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <!-- 返回首頁連結 -->
+        <a href="http://127.0.0.1:3000/">回到首頁</a>
+    </div>
+</body>
+</html>
